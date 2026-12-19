@@ -868,7 +868,7 @@ func TestFilesystemSetupFailureFinalizesIncompleteReport(t *testing.T) {
 				root.runtime.exit = func(code int) { exits = append(exits, code) }
 				root.SetArgs(args)
 				require.NoError(t, root.Execute())
-				assert.Equal(t, []int{1}, exits)
+				assert.Equal(t, []int{2}, exits)
 				var metadata report.ScanMetadata
 				var findings []report.Finding
 				if jsonl {
@@ -907,7 +907,7 @@ func TestStdinReadFailureFinalizesIncompleteReport(t *testing.T) {
 			require.NoError(t, root.Execute())
 			metadata, findings := decodeScanJSON(t, stdout.Bytes())
 			assert.Equal(t, report.ScanStateIncomplete, metadata.State)
-			assert.Equal(t, 1, exitCode)
+			assert.Equal(t, 2, exitCode)
 			assert.Empty(t, findings)
 			assert.Zero(t, metadata.BytesScanned)
 			assert.Contains(t, logs.String(), "input failed")
@@ -968,7 +968,7 @@ func TestStdinCancellationFinalizesIncompleteReport(t *testing.T) {
 			}
 			metadata, findings := decodeScanJSON(t, stdout.Bytes())
 			assert.Equal(t, report.ScanStateIncomplete, metadata.State)
-			assert.Equal(t, 1, exitCode)
+			assert.Equal(t, 2, exitCode)
 			assert.Empty(t, findings)
 			assert.Zero(t, metadata.BytesScanned)
 		})
